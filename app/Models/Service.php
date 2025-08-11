@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Service extends Model
+{
+    protected $fillable = [
+        'name',
+        'prefix',
+        'number_length',
+        'is_active',
+    ];
+
+    public function queues(): HasMany
+    {
+        return $this->hasMany(Queue::class);
+    }
+
+    public function counters(): HasMany
+    {
+        return $this->hasMany(Counter::class);
+    }
+}
